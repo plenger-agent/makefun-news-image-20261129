@@ -165,13 +165,12 @@ LEADS = [
     (1, "MADRID · ELECTION DAY",
      "Spain votes on its future",
      "38.6m choose between Sanchez's Socialists and Feijoo's PP. Last "
-     "polls: PP 32%, PSOE 31%, Vox 17% -- the far right near power for "
-     "the first time since Franco.",
+     "polls: PP 32%, PSOE 31%, Vox 17% -- the far right near power.",
      -3.7, 40.4, "ballot"),
     (2, "MAGWAY · MYANMAR",
      "Airstrike hits a school in Myanmar",
-     "A military airstrike on a school and monastery compound killed "
-     "at least 30 people, among them an infant and schoolchildren, "
+     "A military airstrike on a school and monastery killed "
+     "at least 30 people, among them an infant and children, "
      "the opposition and a witness say.",
      94.9, 20.2, "pagoda"),
     (3, "STRAIT OF HORMUZ",
@@ -240,21 +239,21 @@ SECONDARY = [
 
 BRIEFS = [
     ("GAZA", "MSF: who answers for two staff killed?"),
-    ("VIENNA", "Austria re-detains 2 alleged Ukraine agents"),
-    ("ISTANBUL", "Turkish and Cypriot presidents meet"),
+    ("VIENNA", "Austria re-detains 2 Ukraine agents"),
+    ("ISTANBUL", "Turkish, Cypriot presidents meet"),
     ("ANKARA", "Gazprom, Botas renew gas deal for 3 years"),
     ("ROME", "Niqab banned at school; foreign pupils capped"),
-    ("NIGERIA", "Four arrested over a Delta rally killing"),
+    ("NIGERIA", "Four held over Delta rally killing"),
     ("NAIROBI", "Uhuru's Jubilee exit triggers defections"),
-    ("ACCRA", "Rihanna meets Mahama over Barbados plan"),
+    ("BRIDGETOWN", "Rihanna hugs Mahama at memorial"),
     ("BISSAU", "ECOWAS presses junta on road to 2028 vote"),
     ("KIGALI", "Rwanda 8th worldwide for 2026 growth"),
-    ("MEXICO CITY", "Albanese arrives after Costa Rica bar"),
-    ("WASHINGTON", "Iran used Starlink against US forces"),
+    ("MEXICO CITY", "Albanese arrives, Costa Rica bar"),
+    ("WASHINGTON", "Iran used Starlink vs US forces"),
     ("BRITAIN", "US intercepts Iran-linked drones at UK base"),
-    ("BEIRUT", "Fears of an Israeli maritime zone off south"),
-    ("TEHRAN", "Director rejects arrest after video goes viral"),
-    ("UNITED NATIONS", "UN: Mideast hunger will worsen"),
+    ("BEIRUT", "Fears of Israeli sea zone off south"),
+    ("TEHRAN", "Director rejects arrest in viral case"),
+    ("UNITED NATIONS", "UN: hunger in Mideast worsens"),
     ("COLUMBUS", "Ohio State's 45-0 rout of Michigan"),
     ("SOUTH AFRICA", "A $5.7m startup fund joins AI race"),
 ]
@@ -396,6 +395,12 @@ def draw_map(draw):
     pins += [(n, lon, lat) for (n, _h, _b, lon, lat) in SECONDARY]
     for number, lon, lat in pins:
         x, y = pin_xy(lon, lat)
+        if number == 8:
+            # Yemen coast sits ~19 px from Riyadh (pin 7); nudge the
+            # plotted chip down-left so the two do not touch. The
+            # story data keeps the true lon/lat.
+            x -= 6
+            y += 6
         r = 10
         draw.ellipse([x - r, y - r, x + r, y + r], fill=PIN,
                      outline=(255, 255, 255), width=2)
